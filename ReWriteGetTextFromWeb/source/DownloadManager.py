@@ -1,5 +1,58 @@
+from time import sleep
+
+import requests
+from bs4 import BeautifulSoup
+
 from WholeNovelDownloadTask import WholeNovelDownloadTask
 
-class WholeNovelDownloadTask:
-    def __init__(self, novel_volumes_list):
-        self.novel_volumes_list = novel_volumes_list
+class DownloadManager:
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.110 Safari/537.36 Edg/96.0.1054.62",
+        "referer": "https://www.wenkuchina.com/lightnovel/2081/catalog",
+    }
+    def __init__(self, novel_name_volumes_dict: dict, root_page_url: str):
+        self.novel_volumes_dict = novel_name_volumes_dict
+        self.root_page_url = root_page_url
+        self.raw_root_page = self.get_root_page_from_web(root_page_url)
+        self.tasks_list = list()
+
+    def get_root_page_from_web(self, root_page_url):
+        # 发送GET请求
+        while True:
+            try:
+                # 发送GET请求
+                response = requests.get(url=root_page_url, headers=self.headers, timeout=3.5, verify=False)
+
+                # 检查请求是否成功
+                if response.status_code == 200:
+                    soup = BeautifulSoup(response.text, 'html.parser')
+                    text_list = [strs for strs in str(soup).splitlines()]
+                    return text_list
+                else:
+                    print('Failed to retrieve the webpage')
+            except requests.exceptions.Timeout:
+                print('Timeout Error')
+                sleep(0.2)
+
+    def create_novel_download_tasks(self, novel_names_volumes: dict):
+        for novel_name_volume in novel_names_volumes.items():
+            task = WholeNovelDownloadTask(root_page=self.raw_root_page,
+                                          the_novel_name=novel_name_volume[0],
+                                          the_novel_volume=novel_name_volume[1])
+            self.tasks_list.append(task)
+
+    def start_exec_task(self):
+        for task in self.tasks_list:
+            task.start_whole_task()
+
+if __name__ == '__main__':
+    import urllib3
+    urllib3.disable_warnings()
+    test_root_page_url = "https://www.wenkuchina.com/lightnovel/2081/catalog"
+    test_the_novel_name = "樱花短篇"
+    test_the_novel_volume = "短篇"
+    test_novel_name_volumes_dict = {test_the_novel_name: test_the_novel_volume,"樱花第一卷": "第一卷"}
+    test_download_manager = DownloadManager(novel_name_volumes_dict=test_novel_name_volumes_dict, root_page_url=test_root_page_url)
+    test_download_manager.create_novel_download_tasks(test_novel_name_volumes_dict)
+    for test_task in test_download_manager.tasks_list:
+        print(test_task.plots_list)
