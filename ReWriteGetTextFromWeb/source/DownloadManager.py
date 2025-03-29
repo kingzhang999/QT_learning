@@ -32,7 +32,7 @@ class DownloadManager:
                     print('Failed to retrieve the webpage')
             except requests.exceptions.Timeout:
                 print('Timeout Error')
-                sleep(0.2)
+                sleep(0.2)# 休眠0.2秒后重试
 
     def create_novel_download_tasks(self, novel_names_volumes: dict):
         for novel_name_volume in novel_names_volumes.items():
@@ -56,3 +56,5 @@ if __name__ == '__main__':
     test_download_manager.create_novel_download_tasks(test_novel_name_volumes_dict)
     for test_task in test_download_manager.tasks_list:
         print(test_task.plots_list)
+        print(test_task.last_plot_count)
+        test_task.start_whole_task()
