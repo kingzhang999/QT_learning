@@ -52,11 +52,11 @@ def get_all_txt_files(folder_path: str) -> list[str]:
                 txt_files.append(absolute_path)
     return txt_files
 
-def remove_repetition_title(folder_path: str):
-    txt_files = get_all_txt_files(folder_path)
-    for file_path in txt_files:
-        process_file(file_path, file_path)
-        print(f"处理文件 {file_path} 完成")
+def remove_repetition_title(input_path: str, output_path: str):
+    #txt_files = get_all_txt_files(folder_path)
+    #for file_path in txt_files:
+    process_file(input_path, output_path)
+    print(f"处理文件 {output_path} 完成")
 
 if __name__ == '__main__':
     folder_path = '小说/完整小说'  # 替换为实际的文件夹路径

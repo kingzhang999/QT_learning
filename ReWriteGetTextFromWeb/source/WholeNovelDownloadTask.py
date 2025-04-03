@@ -1,9 +1,6 @@
-from time import sleep
-
 import requests
 from bs4 import BeautifulSoup
-import os
-import re
+
 from tools.ToolBox import ToolBox
 
 
@@ -15,7 +12,7 @@ class WholeNovelDownloadTask:
     specific_text = ['上一章点赞目录+书签下一页', '上一章点赞目录+书签下一章', '上一页点赞目录+书签下一章',
                      '上一页点赞目录+书签下一页',
                      '轻之文库轻小说-懂阅读更懂创作的轻小说平台-发现和创造有趣的故事-日本动漫轻小说在线阅读',
-                     '当前位置:轻之文库轻小说-懂阅读更懂创作的轻小说平台-','「」']
+                     '当前位置:轻之文库轻小说-懂阅读更懂创作的轻小说平台-','「」','[]']
     special_char = ' '
     max_attempts = 3#最大尝试次数
 
@@ -62,9 +59,9 @@ class WholeNovelDownloadTask:
                     text_title = text_line.split('">')[2].split('</a>')[0]
                     plots_name_url_list.append((text_url, text_title))
 
-    def get_each_page_text_of_plot(self, page_url, plot_name=""):
+    def get_each_page_text_of_plot(self, page_url,):
         # 发送GET请求
-        response = requests.get(url=page_url, headers=self.headers, timeout=15, verify=False)
+        response = requests.get(url=page_url, headers=self.headers, timeout=3.5, verify=False)
 
         # 检查请求是否成功
         if response.status_code == 200:
@@ -83,16 +80,15 @@ class WholeNovelDownloadTask:
             # 移除空白行
             lines2 = [line for line in lines1 if line.strip() != '']
 
-            # 获取小说的标题并防止标题为空
-            self.change_plot_name(plot_name)
-
             # 将处理后的行重新组合成一个字符串，其中保留了原始的换行符
             cleaned_text = '\n'.join(lines2)
 
             # 打印或处理获取到的文字内容
-            print(cleaned_text)
+            #print(cleaned_text)
             text_path = f'小说\\{self.the_novel_name}\\{self.file_count} {self.plot_name}{self.plot_count}章1.txt' if self.is_first_page else f'小说\\{self.the_novel_name}\\{self.file_count} {self.plot_name}{self.plot_count}章{self.page_count}.txt'
-            #write_result_to_file(cleaned_text, text_path)#测试时暂时去掉。
+            ToolBox.write_result_to_file(cleaned_text, self.the_novel_name, self.file_count,
+                                         self.plot_name, self.plot_count, self.page_count,
+                                         self.is_first_page, text_path) #测试时暂时去掉。
             return
         else:
             print('Failed to retrieve the webpage')
@@ -103,16 +99,25 @@ class WholeNovelDownloadTask:
 
     def start_whole_task(self):
         for url_title_pair in self.plots_list:
-            self.change_plot_count(url_title_pair[0].split('/')[5].split('.')[0])
-            self.get_each_page_text_of_plot(page_url=url_title_pair[0], plot_name=url_title_pair[1])
-            print("plot_name:", self.plot_name)
-            print("———————————————分割线—————————————————")
+            self.change_plot_count(count=url_title_pair[0].split('/')[5].split('.')[0])
+            self.change_plot_name(name=url_title_pair[1])
+            self.download_novel_and_change_counts(download_url=url_title_pair[0])
+            #print("plot_name:", self.plot_name)
+            #print("———————————————分割线—————————————————")
         self.retry_failed_urls()
         print("下载完成！")
-        #ToolBox.merge_novel_and_remove_repetition_title_of_novel(self.the_novel_name)#测试时暂时去掉。
+        ToolBox.merge_novel_and_remove_repetition_title_of_novel(self.the_novel_name)#测试时暂时去掉。
 
     def retry_failed_urls(self):
-        pass
+        while self.fail_urls:
+            url_page_pair = self.fail_urls.popitem()
+            failed_url = url_page_pair[0]
+            self.plot_count = url_page_pair[1][0]#重设plot_count
+            self.page_count = url_page_pair[1][1]#重设page_count
+            self.file_count = url_page_pair[1][2]#重设file_count
+            self.change_plot_name(name=url_page_pair[1][3])#重设plot_name
+            self.start_requests(failed_url)
+            print(f"正重新尝试失败的链接... 剩余链接：{len(self.fail_urls)}")
 
     def is_special_text_in_line_and_is_last_page(self,line, specific_texts):
         for specific_text1 in specific_texts:
@@ -122,6 +127,53 @@ class WholeNovelDownloadTask:
                     return True
                 return True
         return False
+
+    def start_requests(self, current_url, attempts=0):
+        while attempts < self.max_attempts:
+            try:
+                self.get_each_page_text_of_plot(current_url)
+                break
+            except requests.exceptions.Timeout:
+                print(f"{current_url} Connection timed out. Attempting again...")
+                attempts += 1
+
+            except requests.exceptions.RequestException as e:
+                print("An error occurred:", e)
+                attempts += 1
+
+        if attempts == self.max_attempts:
+            if self.is_first_page:
+                self.fail_urls[current_url] = (self.plot_count, 1, self.file_count, self.plot_name)
+            else:
+                self.fail_urls[current_url] = (self.plot_count, self.page_count, self.file_count, self.plot_name)
+            return False
+        return True
+
+    def download_novel_and_change_counts(self, download_url: str):
+        while True:
+            # 目标网站的URL
+            first_page_url = download_url
+            the_rest_of_pages_url = f'{download_url.split(".html")[0]}_{self.page_count}.html'
+
+            if self.is_first_page:
+                self.start_requests(first_page_url)
+                self.is_first_page = False
+                self.file_count += 1
+
+            else:
+                if not self.is_last_page:
+                    self.start_requests(the_rest_of_pages_url)
+                    self.page_count += 1
+                    self.file_count += 1
+                else:
+                    if self.plot_count == self.last_plot_count:
+                        break
+                    else:
+                        # 切换到下一张时，重置页码号
+                        self.page_count = 2
+                        self.is_last_page = False
+                        self.is_first_page = True
+                        break#对标原来的download_novel_easier函数。
 
 # if __name__ == '__main__':
 #     import urllib3

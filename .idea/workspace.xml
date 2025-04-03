@@ -4,10 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8de11bf9-4193-4785-ae6d-83a9c97e3e3c" name="更改" comment="新建项目文件实现了获取根页面以及从根页面中获取对应小说卷数的所有章节的下载列表的功能。">
+    <list default="true" id="8de11bf9-4193-4785-ae6d-83a9c97e3e3c" name="更改" comment="做了单页面小说页面的下载功能。">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/DownloadManager.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/DownloadManager.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/WholeNovelDownloadTask.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/WholeNovelDownloadTask.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/tools/ToolBox.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/tools/ToolBox.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/tools/removeRepetitionTitle.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/tools/removeRepetitionTitle.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/日志.log" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/日志.log" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -117,12 +120,32 @@
       <option name="project" value="LOCAL" />
       <updated>1743261038055</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="做了单页面小说页面的下载功能。">
+      <option name="closed" value="true" />
+      <created>1743270140269</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1743270140269</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="新建项目文件" />
     <MESSAGE value="新建项目文件实现了获取根页面以及从根页面中获取对应小说卷数的所有章节的下载列表的功能。" />
-    <option name="LAST_COMMIT_MESSAGE" value="新建项目文件实现了获取根页面以及从根页面中获取对应小说卷数的所有章节的下载列表的功能。" />
+    <MESSAGE value="做了单页面小说页面的下载功能。" />
+    <option name="LAST_COMMIT_MESSAGE" value="做了单页面小说页面的下载功能。" />
   </component>
 </project>

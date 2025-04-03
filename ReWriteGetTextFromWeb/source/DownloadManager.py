@@ -45,16 +45,16 @@ class DownloadManager:
         for task in self.tasks_list:
             task.start_whole_task()
 
-if __name__ == '__main__':
+if __name__ == '__main__':#测试
     import urllib3
     urllib3.disable_warnings()
     test_root_page_url = "https://www.wenkuchina.com/lightnovel/2081/catalog"
-    test_the_novel_name = "樱花短篇"
+    test_the_novel_name = "樱花庄的宠物女孩短篇"
     test_the_novel_volume = "短篇"
-    test_novel_name_volumes_dict = {test_the_novel_name: test_the_novel_volume,"樱花第一卷": "第一卷"}
+    test_novel_name_volumes_dict = {test_the_novel_name: test_the_novel_volume,"樱花庄的宠物女孩第一卷": "第一卷"}
     test_download_manager = DownloadManager(novel_name_volumes_dict=test_novel_name_volumes_dict, root_page_url=test_root_page_url)
     test_download_manager.create_novel_download_tasks(test_novel_name_volumes_dict)
     for test_task in test_download_manager.tasks_list:
-        print(test_task.plots_list)
-        print(test_task.last_plot_count)
+        print(test_task.plots_list)#测试
+        print(test_task.last_plot_count)#测试
         test_task.start_whole_task()
