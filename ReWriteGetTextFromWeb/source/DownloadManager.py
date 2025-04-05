@@ -4,6 +4,8 @@ import requests
 from bs4 import BeautifulSoup
 
 from WholeNovelDownloadTask import WholeNovelDownloadTask
+import urllib3
+urllib3.disable_warnings()
 
 class DownloadManager:
     headers = {
@@ -34,8 +36,8 @@ class DownloadManager:
                 print('Timeout Error')
                 sleep(0.2)# 休眠0.2秒后重试
 
-    def create_novel_download_tasks(self, novel_names_volumes: dict):
-        for novel_name_volume in novel_names_volumes.items():
+    def create_novel_download_tasks(self):
+        for novel_name_volume in self.novel_volumes_dict.items():
             task = WholeNovelDownloadTask(root_page=self.raw_root_page,
                                           the_novel_name=novel_name_volume[0],
                                           the_novel_volume=novel_name_volume[1])
@@ -53,7 +55,7 @@ if __name__ == '__main__':#测试
     test_the_novel_volume = "短篇"
     test_novel_name_volumes_dict = {test_the_novel_name: test_the_novel_volume,"樱花庄的宠物女孩第一卷": "第一卷"}
     test_download_manager = DownloadManager(novel_name_volumes_dict=test_novel_name_volumes_dict, root_page_url=test_root_page_url)
-    test_download_manager.create_novel_download_tasks(test_novel_name_volumes_dict)
+    test_download_manager.create_novel_download_tasks()
     for test_task in test_download_manager.tasks_list:
         print(test_task.plots_list)#测试
         print(test_task.last_plot_count)#测试

@@ -4,12 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8de11bf9-4193-4785-ae6d-83a9c97e3e3c" name="更改" comment="做了单页面小说页面的下载功能。">
+    <list default="true" id="8de11bf9-4193-4785-ae6d-83a9c97e3e3c" name="更改" comment="将原版脚本功能完美移植到新脚本中。">
+      <change afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/start_ui.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/DownloadManager.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/DownloadManager.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/WholeNovelDownloadTask.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/WholeNovelDownloadTask.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/tools/ToolBox.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/tools/ToolBox.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/tools/removeRepetitionTitle.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/tools/removeRepetitionTitle.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/日志.log" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/日志.log" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -41,7 +40,9 @@
     "Python.DownloadManager.executor": "Run",
     "Python.ToolBox.executor": "Run",
     "Python.WholeNovelDownloadTask.executor": "Run",
+    "Python.start_ui.executor": "Debug",
     "Python.test.executor": "Run",
+    "Python.theMainWindowUI.executor": "Run",
     "Python.ttt.executor": "Run",
     "Python.加载UI文件.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -55,6 +56,9 @@
       <recent name="D:\python\python_work\QT_learning\ReWriteGetTextFromWeb\source\tools" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\python\python_work\QT_learning\ReWriteGetTextFromWeb\UI_files" />
+      <recent name="D:\python\python_work\QT_learning\ReWriteGetTextFromWeb\source" />
+      <recent name="D:\python\python_work\QT_learning\ReWriteGetTextFromWeb\UI_files\UI源文件" />
       <recent name="D:\python\python_work\QT_learning\ReWriteGetTextFromWeb\source\tools" />
       <recent name="D:\python\python_work\QT_learning\ReWriteGetTextFromWeb" />
     </key>
@@ -128,7 +132,15 @@
       <option name="project" value="LOCAL" />
       <updated>1743270140269</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="将原版脚本功能完美移植到新脚本中。">
+      <option name="closed" value="true" />
+      <created>1743708264273</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1743708264273</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -146,6 +158,7 @@
     <MESSAGE value="新建项目文件" />
     <MESSAGE value="新建项目文件实现了获取根页面以及从根页面中获取对应小说卷数的所有章节的下载列表的功能。" />
     <MESSAGE value="做了单页面小说页面的下载功能。" />
-    <option name="LAST_COMMIT_MESSAGE" value="做了单页面小说页面的下载功能。" />
+    <MESSAGE value="将原版脚本功能完美移植到新脚本中。" />
+    <option name="LAST_COMMIT_MESSAGE" value="将原版脚本功能完美移植到新脚本中。" />
   </component>
 </project>

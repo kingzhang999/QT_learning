@@ -98,6 +98,7 @@ class WholeNovelDownloadTask:
         return ToolBox.delete_pictures_url(self.get_right_volume_from_web(root_page_url))
 
     def start_whole_task(self):
+        print(self.plots_list)
         for url_title_pair in self.plots_list:
             self.change_plot_count(count=url_title_pair[0].split('/')[5].split('.')[0])
             self.change_plot_name(name=url_title_pair[1])
