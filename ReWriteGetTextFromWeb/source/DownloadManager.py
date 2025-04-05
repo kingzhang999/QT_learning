@@ -12,10 +12,11 @@ class DownloadManager:
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.110 Safari/537.36 Edg/96.0.1054.62",
         "referer": "https://www.wenkuchina.com/lightnovel/2081/catalog",
     }
-    def __init__(self, novel_name_volumes_dict: dict, root_page_url: str):
+    def __init__(self, novel_name_volumes_dict: dict, root_page_url: str, the_starting_ui):
         self.novel_volumes_dict = novel_name_volumes_dict
         self.root_page_url = root_page_url
         self.raw_root_page = self.get_root_page_from_web(root_page_url)
+        self.the_starting_ui = the_starting_ui#方便每个task更新日志信息到UI
         self.tasks_list = list()
 
     def get_root_page_from_web(self, root_page_url):
@@ -40,7 +41,8 @@ class DownloadManager:
         for novel_name_volume in self.novel_volumes_dict.items():
             task = WholeNovelDownloadTask(root_page=self.raw_root_page,
                                           the_novel_name=novel_name_volume[0],
-                                          the_novel_volume=novel_name_volume[1])
+                                          the_novel_volume=novel_name_volume[1],
+                                          the_starting_ui=self.the_starting_ui)
             self.tasks_list.append(task)
 
     def start_exec_task(self):

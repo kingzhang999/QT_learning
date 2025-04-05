@@ -4,12 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8de11bf9-4193-4785-ae6d-83a9c97e3e3c" name="更改" comment="将原版脚本功能完美移植到新脚本中。">
-      <change afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/start_ui.py" afterDir="false" />
+    <list default="true" id="8de11bf9-4193-4785-ae6d-83a9c97e3e3c" name="更改" comment="达成了核心功能，即用户可以使用UI界面来使用脚本。">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/DownloadManager.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/DownloadManager.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/WholeNovelDownloadTask.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/WholeNovelDownloadTask.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/日志.log" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/日志.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/start_ui.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/start_ui.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,7 +39,7 @@
     "Python.DownloadManager.executor": "Run",
     "Python.ToolBox.executor": "Run",
     "Python.WholeNovelDownloadTask.executor": "Run",
-    "Python.start_ui.executor": "Debug",
+    "Python.start_ui.executor": "Run",
     "Python.test.executor": "Run",
     "Python.theMainWindowUI.executor": "Run",
     "Python.ttt.executor": "Run",
@@ -63,7 +62,29 @@
       <recent name="D:\python\python_work\QT_learning\ReWriteGetTextFromWeb" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Python.start_ui">
+    <configuration name="start_ui" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="QT_learning" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/ReWriteGetTextFromWeb/source" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/start_ui.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
     <configuration name="test" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="QT_learning" />
       <option name="ENV_FILES" value="" />
@@ -88,6 +109,7 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Python.start_ui" />
         <item itemvalue="Python.test" />
       </list>
     </recent_temporary>
@@ -140,7 +162,15 @@
       <option name="project" value="LOCAL" />
       <updated>1743708264273</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="达成了核心功能，即用户可以使用UI界面来使用脚本。">
+      <option name="closed" value="true" />
+      <created>1743861083515</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1743861083515</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -159,6 +189,7 @@
     <MESSAGE value="新建项目文件实现了获取根页面以及从根页面中获取对应小说卷数的所有章节的下载列表的功能。" />
     <MESSAGE value="做了单页面小说页面的下载功能。" />
     <MESSAGE value="将原版脚本功能完美移植到新脚本中。" />
-    <option name="LAST_COMMIT_MESSAGE" value="将原版脚本功能完美移植到新脚本中。" />
+    <MESSAGE value="达成了核心功能，即用户可以使用UI界面来使用脚本。" />
+    <option name="LAST_COMMIT_MESSAGE" value="达成了核心功能，即用户可以使用UI界面来使用脚本。" />
   </component>
 </project>

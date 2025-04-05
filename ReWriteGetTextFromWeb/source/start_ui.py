@@ -1,4 +1,5 @@
 import requests
+import sys
 from PyQt6 import QtWidgets
 from PyQt6.QtWidgets import QWidget
 
@@ -15,21 +16,24 @@ class StartingUI(QWidget):
 
     def is_root_page_url_valid(self, root_page_url):
         if not root_page_url:
-            self.ui.log_area.append("root_page_url is empty")
+            self.write_to_log_area("root_page_url is empty")
             return
 
     def is_novel_volume_list_valid(self):
         if self.ui.novel_volume_list.count() == 0:
-            self.ui.log_area.append("Please add novels to the list first")
+            self.write_to_log_area("Please add novels to the list first")
             return
 
     def is_novel_name_or_volume_name_valid(self, novel_name, volume_name):
         if not novel_name:
-            self.ui.log_area.append("novel_name is empty")
+            self.write_to_log_area("novel_name is empty")
             return
         if not volume_name:
-            self.ui.log_area.append("volume_name is empty")
+            self.write_to_log_area("volume_name is empty")
             return
+
+    def write_to_log_area(self, text):
+        self.ui.log_area.append(text)
 
     def on_start_download_button_released(self):
         novel_name_volumes_dict = {}
@@ -49,24 +53,23 @@ class StartingUI(QWidget):
                 novel_name_volumes_dict[novel_name] = volume_name
 
             # 创建下载任务
-            self.DownloadManager = DownloadManager(novel_name_volumes_dict, root_page_url)
+            self.DownloadManager = DownloadManager(novel_name_volumes_dict, root_page_url,self)
             self.DownloadManager.create_novel_download_tasks()
             # 开始执行下载任务
-            self.ui.log_area.append("start download novel from " + root_page_url)
+            self.write_to_log_area("start download novel from " + root_page_url)
             self.DownloadManager.start_exec_task()
 
         except requests.exceptions.MissingSchema:
-            self.ui.log_area.append("This root_page_url is not right")
+            self.write_to_log_area("This root_page_url is not right")
 
         except requests.exceptions.InvalidURL:
-            self.ui.log_area.append("This root_page_url is not valid")
+            self.write_to_log_area("This root_page_url is not valid")
 
         except FileNotFoundError:
-            self.ui.log_area.append("There is no such file or directory")
+            self.write_to_log_area("There is no such file or directory")
 
         except:
-            self.ui.log_area.append("Unexpected error"+str(sys.exc_info()[0]))
-            self.ui.log_area.append("Wrong list item format, please check it again")
+            self.write_to_log_area("Unexpected error"+str(sys.exc_info()[0]))
 
     def on_add_button_released(self):
         novel_name = self.ui.novel_name_input.text()
@@ -88,7 +91,6 @@ class StartingUI(QWidget):
         self.ui.log_area.clear()
 
 if __name__ == '__main__':
-    import sys
     app = QtWidgets.QApplication(sys.argv)
     theMainWindow = StartingUI()
     theMainWindow.show()

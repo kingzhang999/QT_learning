@@ -17,7 +17,7 @@ class WholeNovelDownloadTask:
     max_attempts = 3#最大尝试次数
 
     #标准头 = https://www.wenkuchina.com/lightnovel
-    def __init__(self, root_page: list, the_novel_name: str,the_novel_volume: str):
+    def __init__(self, root_page: list, the_novel_name: str,the_novel_volume: str, the_starting_ui):
         self.the_novel_name = the_novel_name#小说名
         self.the_novel_volume = the_novel_volume#小说卷数
         self.is_first_page = True#是否是第一页,因为第一页的链接格式与其余页不同需要特殊处理。
@@ -31,6 +31,7 @@ class WholeNovelDownloadTask:
         #self.plot_url #标准头/小说号/章节号.html或标准头/小说号/章节号_页数(从2开始).html
         self.file_count = 0
         self.fail_urls = dict()
+        self.the_starting_ui = the_starting_ui#方便task更新日志信息到UI
 
     def change_plot_count(self, count):
         self.plot_count = count
