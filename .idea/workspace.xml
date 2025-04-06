@@ -4,11 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8de11bf9-4193-4785-ae6d-83a9c97e3e3c" name="更改" comment="达成了核心功能，即用户可以使用UI界面来使用脚本。">
+    <list default="true" id="8de11bf9-4193-4785-ae6d-83a9c97e3e3c" name="更改" comment="为使用多线程来进行下载和写入文件操作，以免UI卡死做了准备">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/DownloadManager.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/DownloadManager.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/WholeNovelDownloadTask.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/WholeNovelDownloadTask.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/start_ui.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/start_ui.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/日志.log" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/日志.log" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,22 +33,23 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Python.DownloadManager.executor": "Run",
-    "Python.ToolBox.executor": "Run",
-    "Python.WholeNovelDownloadTask.executor": "Run",
-    "Python.start_ui.executor": "Run",
-    "Python.test.executor": "Run",
-    "Python.theMainWindowUI.executor": "Run",
-    "Python.ttt.executor": "Run",
-    "Python.加载UI文件.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "master",
-    "last_opened_file_path": "D:/python/python_work/QT_learning/ReWriteGetTextFromWeb/source/tools",
-    "settings.editor.selected.configurable": "preferences.keymap"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Python.DownloadManager.executor&quot;: &quot;Run&quot;,
+    &quot;Python.ToolBox.executor&quot;: &quot;Run&quot;,
+    &quot;Python.WholeNovelDownloadTask.executor&quot;: &quot;Run&quot;,
+    &quot;Python.start_ui.executor&quot;: &quot;Run&quot;,
+    &quot;Python.test.executor&quot;: &quot;Run&quot;,
+    &quot;Python.theMainWindowUI.executor&quot;: &quot;Run&quot;,
+    &quot;Python.ttt.executor&quot;: &quot;Run&quot;,
+    &quot;Python.加载UI文件.executor&quot;: &quot;Run&quot;,
+    &quot;Python.多线程UI示例.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/python/python_work/QT_learning/ReWriteGetTextFromWeb/source/tools&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="D:\python\python_work\QT_learning\ReWriteGetTextFromWeb\source\tools" />
@@ -170,7 +170,15 @@
       <option name="project" value="LOCAL" />
       <updated>1743861083515</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="为使用多线程来进行下载和写入文件操作，以免UI卡死做了准备">
+      <option name="closed" value="true" />
+      <created>1743862530137</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1743862530137</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -190,6 +198,7 @@
     <MESSAGE value="做了单页面小说页面的下载功能。" />
     <MESSAGE value="将原版脚本功能完美移植到新脚本中。" />
     <MESSAGE value="达成了核心功能，即用户可以使用UI界面来使用脚本。" />
-    <option name="LAST_COMMIT_MESSAGE" value="达成了核心功能，即用户可以使用UI界面来使用脚本。" />
+    <MESSAGE value="为使用多线程来进行下载和写入文件操作，以免UI卡死做了准备" />
+    <option name="LAST_COMMIT_MESSAGE" value="为使用多线程来进行下载和写入文件操作，以免UI卡死做了准备" />
   </component>
 </project>

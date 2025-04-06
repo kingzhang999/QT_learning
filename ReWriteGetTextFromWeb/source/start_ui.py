@@ -17,20 +17,23 @@ class StartingUI(QWidget):
     def is_root_page_url_valid(self, root_page_url):
         if not root_page_url:
             self.write_to_log_area("root_page_url is empty")
-            return
+            return False
+        return True
 
     def is_novel_volume_list_valid(self):
         if self.ui.novel_volume_list.count() == 0:
             self.write_to_log_area("Please add novels to the list first")
-            return
+            return False
+        return True
 
     def is_novel_name_or_volume_name_valid(self, novel_name, volume_name):
         if not novel_name:
             self.write_to_log_area("novel_name is empty")
-            return
+            return False
         if not volume_name:
             self.write_to_log_area("volume_name is empty")
-            return
+            return False
+        return True
 
     def write_to_log_area(self, text):
         self.ui.log_area.append(text)
@@ -39,9 +42,12 @@ class StartingUI(QWidget):
         novel_name_volumes_dict = {}
         root_page_url = self.ui.root_page_url_input.text()
         # 检查输入是否为有效
-        self.is_root_page_url_valid(root_page_url)
+        if not self.is_root_page_url_valid(root_page_url):
+            return
 
         try:
+            if not self.is_novel_volume_list_valid():
+                return
             # 获取下载任务列表
             for i in range(self.ui.novel_volume_list.count()):
                 item = self.ui.novel_volume_list.item(i)
@@ -75,7 +81,8 @@ class StartingUI(QWidget):
         novel_name = self.ui.novel_name_input.text()
         volume_name = self.ui.volume_name_input.text()
         # 检查输入是否为空
-        self.is_novel_name_or_volume_name_valid(novel_name, volume_name)
+        if not self.is_novel_name_or_volume_name_valid(novel_name, volume_name):
+            return
         # 添加到列表
         widget_item = QtWidgets.QListWidgetItem(novel_name + "  ----  " + volume_name)
         self.ui.novel_volume_list.addItem(widget_item)
