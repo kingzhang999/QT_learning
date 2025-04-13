@@ -1,6 +1,7 @@
 import requests
 from bs4 import BeautifulSoup
 
+from Signals.WholeNovelDownloadTaskSignals import WholeNovelDownloadTaskSignals
 from tools.ToolBox import ToolBox
 
 
@@ -18,6 +19,10 @@ class WholeNovelDownloadTask:
 
     #标准头 = https://www.wenkuchina.com/lightnovel
     def __init__(self, root_page: list, the_novel_name: str,the_novel_volume: str, the_starting_ui):
+        self.download_task_signals = WholeNovelDownloadTaskSignals()
+        self.download_task_signals.error.connect(the_starting_ui.write_to_log_area)
+        self.download_task_signals.progress_update.connect(the_starting_ui.write_to_log_area)
+        self.download_task_signals.result.connect(the_starting_ui.write_to_log_area)
         self.the_novel_name = the_novel_name#小说名
         self.the_novel_volume = the_novel_volume#小说卷数
         self.is_first_page = True#是否是第一页,因为第一页的链接格式与其余页不同需要特殊处理。
@@ -28,7 +33,6 @@ class WholeNovelDownloadTask:
         self.last_plot_count = self.plots_list[-1][0].split('/')[5].split('.')[0]#最后一章的章节号，不会变
         self.page_count = 2#放在标准头/2081/156977_(page_count).html中
         self.plot_name = ""
-        #self.plot_url #标准头/小说号/章节号.html或标准头/小说号/章节号_页数(从2开始).html
         self.file_count = 0
         self.fail_urls = dict()
         self.the_starting_ui = the_starting_ui#方便task更新日志信息到UI
@@ -92,6 +96,7 @@ class WholeNovelDownloadTask:
                                          self.is_first_page, text_path) #测试时暂时去掉。
             return
         else:
+            self.download_task_signals.error.emit(f"Failed to retrieve the webpage")#发送信号，通知UI下载失败。
             print('Failed to retrieve the webpage')
             return
 
@@ -99,7 +104,8 @@ class WholeNovelDownloadTask:
         return ToolBox.delete_pictures_url(self.get_right_volume_from_web(root_page_url))
 
     def start_whole_task(self):
-        print(self.plots_list)
+        self.download_task_signals.progress_update.emit(str(self.plots_list))#发送信号，打印章节名和链接。
+        print(self.plots_list)#打印章节名和链接。
         for url_title_pair in self.plots_list:
             self.change_plot_count(count=url_title_pair[0].split('/')[5].split('.')[0])
             self.change_plot_name(name=url_title_pair[1])
@@ -107,6 +113,7 @@ class WholeNovelDownloadTask:
             #print("plot_name:", self.plot_name)
             #print("———————————————分割线—————————————————")
         self.retry_failed_urls()
+        self.download_task_signals.progress_update.emit("下载完成！")#发送信号，通知UI下载完成。
         print("下载完成！")
         ToolBox.merge_novel_and_remove_repetition_title_of_novel(self.the_novel_name)#测试时暂时去掉。
 
@@ -119,6 +126,7 @@ class WholeNovelDownloadTask:
             self.file_count = url_page_pair[1][2]#重设file_count
             self.change_plot_name(name=url_page_pair[1][3])#重设plot_name
             self.start_requests(failed_url)
+            self.download_task_signals.progress_update.emit(f"正重新尝试失败的链接... 剩余链接：{len(self.fail_urls)}")
             print(f"正重新尝试失败的链接... 剩余链接：{len(self.fail_urls)}")
 
     def is_special_text_in_line_and_is_last_page(self,line, specific_texts):
@@ -136,10 +144,12 @@ class WholeNovelDownloadTask:
                 self.get_each_page_text_of_plot(current_url)
                 break
             except requests.exceptions.Timeout:
+                self.download_task_signals.error.emit(f"{current_url}Connection timed out. Attempting again...")#发送信号，通知UI下载失败。
                 print(f"{current_url} Connection timed out. Attempting again...")
                 attempts += 1
 
             except requests.exceptions.RequestException as e:
+                self.download_task_signals.error.emit(f"An error occurred: {e}")#发送信号，通知UI下载失败。
                 print("An error occurred:", e)
                 attempts += 1
 

@@ -4,10 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8de11bf9-4193-4785-ae6d-83a9c97e3e3c" name="更改" comment="为使用多线程来进行下载和写入文件操作，以免UI卡死做了准备">
+    <list default="true" id="8de11bf9-4193-4785-ae6d-83a9c97e3e3c" name="更改" comment="完善了一下对非法输入的处理。">
+      <change afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/Signals/DownloadManagerSignals.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/Signals/ToolBoxSignals.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/Signals/WholeNovelDownloadTaskSignals.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/DownloadManager.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/DownloadManager.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/WholeNovelDownloadTask.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/WholeNovelDownloadTask.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/start_ui.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/start_ui.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/日志.log" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/日志.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/tools/ToolBox.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/tools/ToolBox.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/tools/removeRepetitionTitle.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/tools/removeRepetitionTitle.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -178,7 +184,15 @@
       <option name="project" value="LOCAL" />
       <updated>1743862530137</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="完善了一下对非法输入的处理。">
+      <option name="closed" value="true" />
+      <created>1743916815163</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1743916815163</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -199,6 +213,7 @@
     <MESSAGE value="将原版脚本功能完美移植到新脚本中。" />
     <MESSAGE value="达成了核心功能，即用户可以使用UI界面来使用脚本。" />
     <MESSAGE value="为使用多线程来进行下载和写入文件操作，以免UI卡死做了准备" />
-    <option name="LAST_COMMIT_MESSAGE" value="为使用多线程来进行下载和写入文件操作，以免UI卡死做了准备" />
+    <MESSAGE value="完善了一下对非法输入的处理。" />
+    <option name="LAST_COMMIT_MESSAGE" value="完善了一下对非法输入的处理。" />
   </component>
 </project>

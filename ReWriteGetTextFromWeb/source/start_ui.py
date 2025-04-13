@@ -1,10 +1,14 @@
+import traceback
+
 import requests
 import sys
 from PyQt6 import QtWidgets
+from PyQt6.QtCore import QThreadPool
 from PyQt6.QtWidgets import QWidget
 
 from DownloadManager import DownloadManager
 from theMainWindowUI import Ui_theMainWindow
+import tools.ToolBox
 
 
 class StartingUI(QWidget):
@@ -12,6 +16,9 @@ class StartingUI(QWidget):
         super().__init__()
         self.ui = Ui_theMainWindow()
         self.ui.setupUi(self)
+        self.threadpool = QThreadPool()
+        tools.ToolBox.Toolbox_signals.progress_update.connect(self.write_to_log_area)
+        tools.ToolBox.Toolbox_signals.finished.connect(self.write_to_log_area)
         self.DownloadManager = None
 
     def is_root_page_url_valid(self, root_page_url):
@@ -36,6 +43,7 @@ class StartingUI(QWidget):
         return True
 
     def write_to_log_area(self, text):
+        text = str(text)
         self.ui.log_area.append(text)
 
     def on_start_download_button_released(self):
@@ -60,10 +68,12 @@ class StartingUI(QWidget):
 
             # 创建下载任务
             self.DownloadManager = DownloadManager(novel_name_volumes_dict, root_page_url,self)
-            self.DownloadManager.create_novel_download_tasks()
+            #self.DownloadManager.create_novel_download_tasks()
             # 开始执行下载任务
             self.write_to_log_area("start download novel from " + root_page_url)
-            self.DownloadManager.start_exec_task()
+            self.DownloadManager.download_manager_signals.error.connect(self.write_to_log_area)
+            self.DownloadManager.download_manager_signals.result.connect(self.write_to_log_area)
+            self.threadpool.start(self.DownloadManager)#启动线程池执行下载任务
 
         except requests.exceptions.MissingSchema:
             self.write_to_log_area("This root_page_url is not right")
@@ -75,7 +85,7 @@ class StartingUI(QWidget):
             self.write_to_log_area("There is no such file or directory")
 
         except:
-            self.write_to_log_area("Unexpected error"+str(sys.exc_info()[0]))
+            self.write_to_log_area("Unexpected error"+str(traceback.format_exc()))
 
     def on_add_button_released(self):
         novel_name = self.ui.novel_name_input.text()

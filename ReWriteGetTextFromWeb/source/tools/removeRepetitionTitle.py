@@ -1,6 +1,9 @@
 import re
 import os
 
+import tools.ToolBox
+
+
 def process_file(input_file, output_file):
     # 定义两个正则表达式
     vol_pattern = re.compile(r'第.*卷\s+.*')
@@ -56,8 +59,9 @@ def remove_repetition_title(input_path: str, output_path: str):
     #txt_files = get_all_txt_files(folder_path)
     #for file_path in txt_files:
     process_file(input_path, output_path)
+    tools.ToolBox.Toolbox_signals.finished.emit(f"处理文件 {output_path} 完成")
     print(f"处理文件 {output_path} 完成")
 
-if __name__ == '__main__':
-    folder_path = '小说/完整小说'  # 替换为实际的文件夹路径
-    remove_repetition_title(folder_path)
+# if __name__ == '__main__':
+#     folder_path = '小说/完整小说'  # 替换为实际的文件夹路径
+#     remove_repetition_title(folder_path)
