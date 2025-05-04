@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8de11bf9-4193-4785-ae6d-83a9c97e3e3c" name="更改" comment="添加了更多形式的标题，以便去除掉更多形式的重复标题。">
+    <list default="true" id="8de11bf9-4193-4785-ae6d-83a9c97e3e3c" name="更改" comment="适配多个小说网站的思路">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/tools/removeRepetitionTitle.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/tools/removeRepetitionTitle.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -32,24 +31,25 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Python.DownloadManager.executor&quot;: &quot;Run&quot;,
-    &quot;Python.ToolBox.executor&quot;: &quot;Run&quot;,
-    &quot;Python.WholeNovelDownloadTask.executor&quot;: &quot;Run&quot;,
-    &quot;Python.removeRepetitionTitle.executor&quot;: &quot;Run&quot;,
-    &quot;Python.start_ui.executor&quot;: &quot;Run&quot;,
-    &quot;Python.test.executor&quot;: &quot;Run&quot;,
-    &quot;Python.theMainWindowUI.executor&quot;: &quot;Run&quot;,
-    &quot;Python.ttt.executor&quot;: &quot;Run&quot;,
-    &quot;Python.加载UI文件.executor&quot;: &quot;Run&quot;,
-    &quot;Python.多线程UI示例.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/python/python_work/QT_learning/ReWriteGetTextFromWeb/source/tools&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python.DownloadManager.executor": "Run",
+    "Python.ToolBox.executor": "Run",
+    "Python.WholeNovelDownloadTask.executor": "Run",
+    "Python.get_test_root_page.executor": "Run",
+    "Python.removeRepetitionTitle.executor": "Run",
+    "Python.start_ui.executor": "Run",
+    "Python.test.executor": "Run",
+    "Python.theMainWindowUI.executor": "Run",
+    "Python.ttt.executor": "Run",
+    "Python.加载UI文件.executor": "Run",
+    "Python.多线程UI示例.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "master",
+    "last_opened_file_path": "D:/python/python_work/QT_learning/ReWriteGetTextFromWeb/source/tools",
+    "settings.editor.selected.configurable": "preferences.pluginManager"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="D:\python\python_work\QT_learning\ReWriteGetTextFromWeb\source\tools" />
@@ -62,7 +62,29 @@
       <recent name="D:\python\python_work\QT_learning\ReWriteGetTextFromWeb" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.start_ui">
+  <component name="RunManager" selected="Python.get_test_root_page">
+    <configuration name="get_test_root_page" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="QT_learning" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/ReWriteGetTextFromWeb/test" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/ReWriteGetTextFromWeb/test/get_test_root_page.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
     <configuration name="start_ui" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="QT_learning" />
       <option name="ENV_FILES" value="" />
@@ -109,6 +131,7 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Python.get_test_root_page" />
         <item itemvalue="Python.start_ui" />
         <item itemvalue="Python.test" />
       </list>
@@ -194,7 +217,23 @@
       <option name="project" value="LOCAL" />
       <updated>1745062939584</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="优化了去除重复标题部分的逻辑。">
+      <option name="closed" value="true" />
+      <created>1745065465816</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1745065465816</updated>
+    </task>
+    <task id="LOCAL-00010" summary="适配多个小说网站的思路">
+      <option name="closed" value="true" />
+      <created>1746350381417</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1746350381417</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -217,6 +256,8 @@
     <MESSAGE value="为使用多线程来进行下载和写入文件操作，以免UI卡死做了准备" />
     <MESSAGE value="完善了一下对非法输入的处理。" />
     <MESSAGE value="添加了更多形式的标题，以便去除掉更多形式的重复标题。" />
-    <option name="LAST_COMMIT_MESSAGE" value="添加了更多形式的标题，以便去除掉更多形式的重复标题。" />
+    <MESSAGE value="优化了去除重复标题部分的逻辑。" />
+    <MESSAGE value="适配多个小说网站的思路" />
+    <option name="LAST_COMMIT_MESSAGE" value="适配多个小说网站的思路" />
   </component>
 </project>

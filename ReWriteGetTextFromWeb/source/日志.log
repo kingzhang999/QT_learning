@@ -44,3 +44,6 @@ TODO:
 1.为不同网站创建不同的WholeNovelDownloadTask类以匹配不同网站布局
 2.为DownloadManager创建一个工厂方法以创建正确的WholeNovelDownloadTask实例
 3.修改UI以支持让用户选择不同的网站下载小说
+
+2025年5月4日21:51:53
+测试完了从新小说网站获取章节链表和各章节链接的功能。
