@@ -30,6 +30,8 @@ def process_file(input_file, output_file):
         return
 
     try:
+        if not os.path.exists(f"小说\\完整小说"):
+            os.makedirs(f"小说\\完整小说")
         with open(output_file, 'w', encoding='utf-8') as file:
             for line in lines:
                 matched = False

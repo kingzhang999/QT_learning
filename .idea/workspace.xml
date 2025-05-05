@@ -4,8 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8de11bf9-4193-4785-ae6d-83a9c97e3e3c" name="更改" comment="适配多个小说网站的思路">
+    <list default="true" id="8de11bf9-4193-4785-ae6d-83a9c97e3e3c" name="更改" comment="测试完了从新小说网站获取章节链表和各章节链接的功能。">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/tools/merge_novel_txt_files.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/source/tools/merge_novel_txt_files.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/test/get_test_root_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/test/get_test_root_page.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ReWriteGetTextFromWeb/test/test.py" beforeDir="false" afterPath="$PROJECT_DIR$/ReWriteGetTextFromWeb/test/test.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,7 +42,7 @@
     "Python.get_test_root_page.executor": "Run",
     "Python.removeRepetitionTitle.executor": "Run",
     "Python.start_ui.executor": "Run",
-    "Python.test.executor": "Run",
+    "Python.test.executor": "Debug",
     "Python.theMainWindowUI.executor": "Run",
     "Python.ttt.executor": "Run",
     "Python.加载UI文件.executor": "Run",
@@ -62,7 +65,7 @@
       <recent name="D:\python\python_work\QT_learning\ReWriteGetTextFromWeb" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.get_test_root_page">
+  <component name="RunManager">
     <configuration name="get_test_root_page" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="QT_learning" />
       <option name="ENV_FILES" value="" />
@@ -233,7 +236,15 @@
       <option name="project" value="LOCAL" />
       <updated>1746350381417</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="测试完了从新小说网站获取章节链表和各章节链接的功能。">
+      <option name="closed" value="true" />
+      <created>1746366726103</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1746366726103</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -258,6 +269,7 @@
     <MESSAGE value="添加了更多形式的标题，以便去除掉更多形式的重复标题。" />
     <MESSAGE value="优化了去除重复标题部分的逻辑。" />
     <MESSAGE value="适配多个小说网站的思路" />
-    <option name="LAST_COMMIT_MESSAGE" value="适配多个小说网站的思路" />
+    <MESSAGE value="测试完了从新小说网站获取章节链表和各章节链接的功能。" />
+    <option name="LAST_COMMIT_MESSAGE" value="测试完了从新小说网站获取章节链表和各章节链接的功能。" />
   </component>
 </project>

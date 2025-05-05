@@ -4,6 +4,7 @@ import requests
 from PyQt6.QtCore import QObject
 from bs4 import BeautifulSoup
 
+from DownloadManager import DownloadManager
 from Signals.WholeNovelDownloadTaskSignals import WholeNovelDownloadTaskSignals
 from tools.ToolBox import ToolBox
 
@@ -16,23 +17,23 @@ class WholeNovelDownloadTask_WenKu8:
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.110 Safari/537.36 Edg/96.0.1054.62",
         "referer": "https://www.wenku8.net/book/",
     }
-    specific_text = ['上一页', '返回书页', '添加书签','添加书签 |','下一页','推荐本书 |','查看书评 |','返回书目 |'
-                     '最新最全的日本动漫轻小说 轻小说文库(http://www.wenku8.com) 为你一网打尽！',
-                     '轻小说文库->','-轻小说文库','内容报错','本文来自 轻小说文库'
-                     '当前位置:轻之文库轻小说-懂阅读更懂创作的轻小说平台-','「」','[]','返回书目','绅士游戏online']
+    specific_text = ['上一页', '返回书页', '添加书签', '添加书签 |', '下一页', '推荐本书 |', '查看书评 |', '返回书目 |',
+                     '最新最全的日本动漫轻小说',
+                     '轻小说文库->', '-轻小说文库', '内容报错', '本文来自 轻小说文库',
+                     '「」', '[]', '返回书目', '绅士游戏online']
     special_char = ' '
     max_attempts = 3#最大尝试次数
 
     #标准头 = https://www.wenku8.net/novel/
     def __init__(self, root_page: list, the_novel_name: str,the_novel_volume: str, the_starting_ui=QObject(),root_page_url:str=None):
-        self.download_task_signals = WholeNovelDownloadTaskSignals()
-        self.download_task_signals.error.connect(the_starting_ui.write_to_log_area)
-        self.download_task_signals.progress_update.connect(the_starting_ui.write_to_log_area)
-        self.download_task_signals.result.connect(the_starting_ui.write_to_log_area)
+        # self.download_task_signals = WholeNovelDownloadTaskSignals()
+        # self.download_task_signals.error.connect(the_starting_ui.write_to_log_area)
+        # self.download_task_signals.progress_update.connect(the_starting_ui.write_to_log_area)
+        # self.download_task_signals.result.connect(the_starting_ui.write_to_log_area)
         self.the_novel_name = the_novel_name#小说名
         self.the_novel_volume = the_novel_volume#小说卷数
-        parttern_the_first_half_url = re.compile(r'https://www.wenku8.net/novel/\d+/\d+/')
-        self.the_first_half_url = parttern_the_first_half_url.match(root_page_url).group()
+        pattern_the_first_half_url = re.compile(r'https://www.wenku8.net/novel/\d+/\d+/')
+        self.the_first_half_url = pattern_the_first_half_url.match(root_page_url).group()
         # self.is_first_page = True#是否是第一页,因为第一页的链接格式与其余页不同需要特殊处理。
         # self.is_last_page = False#是否是最后一页    #是否删除暂定
         self.root_page_text = root_page
@@ -76,6 +77,7 @@ class WholeNovelDownloadTask_WenKu8:
     def get_each_page_text_of_plot(self, page_url,):
         # 发送GET请求
         response = requests.get(url=page_url, headers=self.headers, timeout=3.5, verify=False)
+        response.encoding = response.apparent_encoding
 
         # 检查请求是否成功
         if response.status_code == 200:
@@ -92,28 +94,26 @@ class WholeNovelDownloadTask_WenKu8:
             lines1 = [line for line in lines if not self.is_special_text_in_line_and_is_last_page(line, self.specific_text)]
 
             # 移除空白行
-            lines2 = [line for line in lines1 if line.strip() != '']
+            lines2 = [line.strip() for line in lines1 if line.strip() != '']
 
             # 将处理后的行重新组合成一个字符串，其中保留了原始的换行符
             cleaned_text = '\n'.join(lines2)
 
             # 打印或处理获取到的文字内容
             #print(cleaned_text)
-            text_path = f'小说\\{self.the_novel_name}\\{self.file_count} {self.plot_name}{self.plot_count}章1.txt' if self.is_first_page else f'小说\\{self.the_novel_name}\\{self.file_count} {self.plot_name}{self.plot_count}章{self.page_count}.txt'
-            ToolBox.write_result_to_file(cleaned_text, self.the_novel_name, self.file_count,
-                                         self.plot_name, self.plot_count, self.page_count,
-                                         self.is_first_page, text_path) #测试时暂时去掉。
+            text_path = f'小说\\{self.the_novel_name}\\{self.file_count} {self.plot_name}{self.plot_count}章.txt'
+            ToolBox.write_result_to_file(cleaned_text, self.the_novel_name, self.file_count,self.plot_name, self.plot_count, 0,False, text_path) #测试时暂时去掉。
             return
         else:
-            self.download_task_signals.error.emit(f"Failed to retrieve the webpage")#发送信号，通知UI下载失败。
+            # self.download_task_signals.error.emit(f"Failed to retrieve the webpage")#发送信号，通知UI下载失败。
             print('Failed to retrieve the webpage')
-            return
+        return
 
     def create_plots_list(self, root_page_url):
         return ToolBox.delete_pictures_url(self.get_right_volume_from_web(root_page_url))
 
     def start_whole_task(self):
-        self.download_task_signals.progress_update.emit(str(self.plots_list))#发送信号，打印章节名和链接。
+        #self.download_task_signals.progress_update.emit(str(self.plots_list))#发送信号，打印章节名和链接。
         print(self.plots_list)#打印章节名和链接。
         for url_title_pair in self.plots_list:
             self.change_plot_count(count=url_title_pair[0].split('/')[5].split('.')[0])#"get_plot_count":"url_title_pair[0].split('/')[5].split('.')[0]"
@@ -122,7 +122,7 @@ class WholeNovelDownloadTask_WenKu8:
             #print("plot_name:", self.plot_name)
             #print("———————————————分割线—————————————————")
         self.retry_failed_urls()
-        self.download_task_signals.progress_update.emit("下载完成！")#发送信号，通知UI下载完成。
+        #self.download_task_signals.progress_update.emit("下载完成！")#发送信号，通知UI下载完成。
         print("下载完成！")
         ToolBox.merge_novel_and_remove_repetition_title_of_novel(self.the_novel_name)#测试时暂时去掉。
 
@@ -131,19 +131,15 @@ class WholeNovelDownloadTask_WenKu8:
             url_page_pair = self.fail_urls.popitem()
             failed_url = url_page_pair[0]
             self.plot_count = url_page_pair[1][0]#重设plot_count
-            self.page_count = url_page_pair[1][1]#重设page_count
-            self.file_count = url_page_pair[1][2]#重设file_count
-            self.change_plot_name(name=url_page_pair[1][3])#重设plot_name
+            self.file_count = url_page_pair[1][1]#重设file_count
+            self.change_plot_name(name=url_page_pair[1][2])#重设plot_name
             self.start_requests(failed_url)
-            self.download_task_signals.progress_update.emit(f"正重新尝试失败的链接... 剩余链接：{len(self.fail_urls)}")
+            #self.download_task_signals.progress_update.emit(f"正重新尝试失败的链接... 剩余链接：{len(self.fail_urls)}")
             print(f"正重新尝试失败的链接... 剩余链接：{len(self.fail_urls)}")
 
-    def is_special_text_in_line_and_is_last_page(self,line, specific_texts):#是否删除暂定
+    def is_special_text_in_line_and_is_last_page(self,line, specific_texts):
         for specific_text1 in specific_texts:
             if specific_text1 in line:
-                if '下一章' in line:
-                    self.is_last_page = True
-                    return True
                 return True
         return False
 
@@ -153,52 +149,45 @@ class WholeNovelDownloadTask_WenKu8:
                 self.get_each_page_text_of_plot(current_url)
                 break
             except requests.exceptions.Timeout:
-                self.download_task_signals.error.emit(f"{current_url}Connection timed out. Attempting again...")#发送信号，通知UI下载失败。
+                #self.download_task_signals.error.emit(f"{current_url}Connection timed out. Attempting again...")#发送信号，通知UI下载失败。
                 print(f"{current_url} Connection timed out. Attempting again...")
                 attempts += 1
 
             except requests.exceptions.RequestException as e:
-                self.download_task_signals.error.emit(f"An error occurred: {e}")#发送信号，通知UI下载失败。
+                #self.download_task_signals.error.emit(f"An error occurred: {e}")#发送信号，通知UI下载失败。
                 print("An error occurred:", e)
                 attempts += 1
 
         if attempts == self.max_attempts:
-            if self.is_first_page:
-                self.fail_urls[current_url] = (self.plot_count, 1, self.file_count, self.plot_name)
-            else:
-                self.fail_urls[current_url] = (self.plot_count, self.page_count, self.file_count, self.plot_name)
+            self.fail_urls[current_url] = (self.plot_count, self.file_count, self.plot_name)
             return False
         return True
 
     def download_novel_and_change_counts(self, download_url: str):#是否删除暂定
         while True:
             # 目标网站的URL
-            first_page_url = download_url
-            the_rest_of_pages_url = f'{download_url.split(".html")[0]}_{self.page_count}.html'#download_url.split(".html")[0]从配置文件中读取
+            page_url = download_url
+            #download_url.split(".html")[0]从配置文件中读取
 
-            if self.is_first_page:
-                self.start_requests(first_page_url)
-                self.is_first_page = False
-                self.file_count += 1
+            self.start_requests(page_url)
+            self.file_count += 1
 
-            else:
-                if not self.is_last_page:
-                    self.start_requests(the_rest_of_pages_url)
-                    self.page_count += 1
-                    self.file_count += 1
-                else:
-                    if self.plot_count == self.last_plot_count:
-                        break
-                    else:
-                        # 切换到下一张时，重置页码号
-                        self.page_count = 2
-                        self.is_last_page = False
-                        self.is_first_page = True
-                        break#对标原来的download_novel_easier函数。
+            if self.plot_count == self.last_plot_count:
+                break
 
-# if __name__ == '__main__':
-#     import urllib3
-#     urllib3.disable_warnings()
-#     test_root_page_url = "https://www.wenkuchina.com/lightnovel/2081/catalog"
-#     test_the_novel_name = "樱花短篇"
-#     test_the_novel_volume = "短篇"
+if __name__ == '__main__':
+    def get_test_root_page(url):
+        response = requests.get(url, headers=WholeNovelDownloadTask_WenKu8.headers)
+        response.encoding = response.apparent_encoding
+        text = response.text
+        # print(text)
+        return text.splitlines()
+    import urllib3
+    urllib3.disable_warnings()
+    test_root_page_url = "https://www.wenku8.net/novel/3/3354/index.htm"
+    test_the_novel_name = "怪人的沙拉碗第一卷test"
+    test_the_novel_volume = "第一卷"
+    test_root_page = get_test_root_page(test_root_page_url)
+    test_whole_novel_download_task = WholeNovelDownloadTask_WenKu8(root_page=test_root_page, the_novel_name=test_the_novel_name, the_novel_volume=test_the_novel_volume, root_page_url=test_root_page_url)
+    test_whole_novel_download_task.start_whole_task()
+
